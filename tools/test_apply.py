@@ -39,6 +39,16 @@ def fixture(folder, number, audio=b""):
                 target_sha1=final.hex(), size=size, patch=patch, output=stem)
 
 
+class ReleaseTests(unittest.TestCase):
+    def test_readme_disc_table_matches_game_json(self):
+        for path in sorted(Path(__file__).parents[1].glob("*/*/game.json")):
+            rows = (path.parent / "README.md").read_text(encoding="utf-8").splitlines()
+            for disc in json.loads(path.read_text(encoding="utf-8"))["discs"]:
+                expected = f"`{disc['source_sha1']}` | `{disc['target_sha1']}` |"
+                with self.subTest(game=path.parent.name, disc=disc["output"]):
+                    self.assertTrue(any(row.endswith(expected) for row in rows))
+
+
 class PlayerTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)

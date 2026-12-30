@@ -8,5 +8,8 @@
 *.srm
 *.mcr
 *.state
+*.sav
+*.sfc
+*.smc
 __pycache__/
 .DS_Store

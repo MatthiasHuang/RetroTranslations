@@ -20,4 +20,4 @@ Game content, names, trademarks and the game images shown in the screenshots bel
 | [GNU Unifont T](https://unifoundry.com/unifont/) | 遊戲內中文字 | [SIL Open Font License 1.1](licenses/unifont/OFL.txt) 與 [GPL 2.0 或更新版本](licenses/unifont/GPL-2.0.txt)（含[字型嵌入例外](licenses/unifont/Font-exception.txt)） |
 | [霞鶩文楷](https://github.com/lxgw/LxgwWenKai) | 圖片文字 | [SIL Open Font License 1.1](licenses/lxgw-wenkai/OFL.txt) |
 | [馬善政毛筆](https://github.com/googlefonts/mashanzheng) | 圖片文字 | [SIL Open Font License 1.1](licenses/ma-shan-zheng/OFL.txt) |
-| 宋體－繁（Songti TC） | 《瓦肯羅德》圖片文字 | macOS 內建字型，依系統授權使用，不附字型檔。 |
+| 宋體－繁（Songti TC） | 《瓦肯羅德》圖片文字、《亞克傳承》標題圖 | macOS 內建字型，依系統授權使用，不附字型檔。 |
