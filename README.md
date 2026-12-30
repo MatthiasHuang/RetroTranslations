@@ -1,0 +1,2 @@
+# RetroTranslations
+Retrogame AI Translations
