@@ -5,8 +5,8 @@
     "en": "Arc the Lad II"
   },
   "platform": "PS1",
-  "version": "RC4",
-  "output": "Arc the Lad II (ZH RC4)",
+  "version": "RC6",
+  "output": "Arc the Lad II (ZH RC6)",
   "discs": [
     {
       "serial": "SCPS-10026",
@@ -14,9 +14,9 @@
       "magic": "ARC2ZHP\u0000",
       "source_sha1": "f8cea34569e5fc03cfdbdae8e18e9ab41fcd1749",
       "size": 739144224,
-      "patch": "patch/arc2-zh-rc4.patch",
-      "target_sha1": "2de44b0062fa8df101935d288caad49d32e00e41",
-      "output": "Arc the Lad II (ZH RC4)"
+      "patch": "patch/arc2-zh-rc6.patch",
+      "target_sha1": "969cf66d84424f6783d67470abd4ce6b0affde58",
+      "output": "Arc the Lad II (ZH RC6)"
     }
   ]
 }

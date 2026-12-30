@@ -5,8 +5,8 @@
     "en": "Arc the Lad"
   },
   "platform": "PS1",
-  "version": "RC4",
-  "output": "Arc the Lad (ZH RC4)",
+  "version": "RC5",
+  "output": "Arc the Lad (ZH RC5)",
   "discs": [
     {
       "serial": "SCPS-10008",
@@ -14,9 +14,9 @@
       "magic": "ARC1ZHP\u0000",
       "source_sha1": "08439ecbc6ac70c59dae637b4e1291da48729413",
       "size": 631820112,
-      "patch": "patch/arc1-zh-rc4.patch",
-      "target_sha1": "0eac226cede5c0cafced365f7099b06eb0c28aee",
-      "output": "Arc the Lad (ZH RC4)"
+      "patch": "patch/arc1-zh-rc5.patch",
+      "target_sha1": "08435c5d93880fc5b13b6f04680ceb25817374d6",
+      "output": "Arc the Lad (ZH RC5)"
     }
   ]
 }
