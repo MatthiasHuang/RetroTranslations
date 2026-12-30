@@ -32,14 +32,22 @@ def pasted_path(text):
 def select(games, images):
     if images:
         print("正在辨識光碟，請稍候……", flush=True)
-        sha = apply.digest(apply.image(images[0]))
+        tracks = apply.image(images[0])
+        hashes = {}
         for folder, game in games:
-            if any(d["source_sha1"] == sha for d in game["discs"]):
-                return folder, game
-        raise ValueError(f"找不到相符的原版光碟，請確認版本。實際 SHA-1：{sha}")
+            for disc in game["discs"]:
+                if apply.matches(disc, tracks):
+                    count = len(tracks) if apply.whole_disc(disc) else 1
+                    if count not in hashes:
+                        hashes[count] = apply.digest(tracks[:count])
+                    if hashes[count] == disc["source_sha1"]:
+                        return folder, game
+        if hashes:
+            raise ValueError(f"找不到相符的原版光碟，請確認版本。實際 SHA-1：{', '.join(hashes.values())}")
+        raise ValueError("光碟軌道不符。多軌光碟請選 .cue，並備齊所有 .bin。")
 
     for i, (_, game) in enumerate(games, 1):
-        print(f'{i}. {game["title"]["zh"]}（{game["version"]}）')
+        print(f'{i}. {game["title"]["zh"]}（{game["platform"]}，{game["version"]}）')
     while True:
         choice = input("請輸入遊戲編號，按 Enter 確認（直接按 Enter 離開）：").strip()
         if not choice:
@@ -63,7 +71,8 @@ def run():
             count = len(game["discs"])
             print(f'{game["title"]["zh"]} {game["version"]}，共 {count} 張，順序不限。')
             while len(images) < count:
-                answer = input(f"請拖入第 {len(images) + 1} 個 .cue 或 .bin 檔，再按 Enter：")
+                kind = ".cue" if game["discs"][0].get("tracks") else ".cue 或 .bin"
+                answer = input(f"請拖入第 {len(images) + 1} 個 {kind} 檔，再按 Enter：")
                 if not answer.strip():
                     raise EOFError
                 images.append(pasted_path(answer))

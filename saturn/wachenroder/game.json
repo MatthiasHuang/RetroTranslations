@@ -1,0 +1,49 @@
+{
+  "title": {
+    "ja": "バッケンローダー",
+    "zh": "瓦肯羅德",
+    "en": "Wachenroeder"
+  },
+  "platform": "SS",
+  "version": "V1.0",
+  "output": "Wachenroeder (ZH V1.0)",
+  "discs": [
+    {
+      "serial": "GS-9183",
+      "key_serial": "WACHZH01",
+      "magic": "WACHZH01",
+      "format": "disc-v1",
+      "source_sha1": "db68799712e06aecf915711c43445180f075f5dc",
+      "size": 544805520,
+      "patch": "patch/wachenroder-zh-v1.0.patch",
+      "target_sha1": "fe9035983e15ddd696aea9f150d9fb5c1cc2b785",
+      "output": "Wachenroeder (ZH V1.0)",
+      "tracks": [
+        {
+          "mode": "MODE1/2352",
+          "frames": 189337
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 1043,
+          "gap": 150
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 17324,
+          "gap": 149
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 12117,
+          "gap": 149
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 11814,
+          "gap": 149
+        }
+      ]
+    }
+  ]
+}

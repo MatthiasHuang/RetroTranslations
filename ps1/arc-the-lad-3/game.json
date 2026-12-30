@@ -5,8 +5,8 @@
     "en": "Arc the Lad III"
   },
   "platform": "PS1",
-  "version": "RC5",
-  "output": "Arc the Lad III (ZH RC5)",
+  "version": "V1.0",
+  "output": "Arc the Lad III (ZH V1.0)",
   "discs": [
     {
       "serial": "SCPS-10106",
@@ -14,9 +14,9 @@
       "magic": "ARC3ZH1\u0000",
       "source_sha1": "1670bc3e36d4bace5d5d835bb6caebfc345f9ced",
       "size": 638706768,
-      "patch": "patch/arc3-disc1-zh-rc5.patch",
-      "target_sha1": "bbe7088033f4f8b6a27333e270e7f98e63e7c33f",
-      "output": "Arc the Lad III (ZH RC5) (Disc 1)"
+      "patch": "patch/arc3-disc1-zh-v1.0.patch",
+      "target_sha1": "6e8ab4ef13ef0b49354b1e686493135836848453",
+      "output": "Arc the Lad III (ZH V1.0) (Disc 1)"
     },
     {
       "serial": "SCPS-10107",
@@ -24,9 +24,9 @@
       "magic": "ARC3ZH2\u0000",
       "source_sha1": "309e351ec45f675ab47ad5a9127a96d5c96b6548",
       "size": 694976016,
-      "patch": "patch/arc3-disc2-zh-rc5.patch",
-      "target_sha1": "2f01870c062a476a1e3cec2f215e25a7c6a89d0c",
-      "output": "Arc the Lad III (ZH RC5) (Disc 2)"
+      "patch": "patch/arc3-disc2-zh-v1.0.patch",
+      "target_sha1": "a41a787b5873707989a42b59fc404db389feec01",
+      "output": "Arc the Lad III (ZH V1.0) (Disc 2)"
     }
   ]
 }

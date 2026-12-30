@@ -8,9 +8,11 @@
 
 | 主機 | 遊戲 | 版本 | 說明 |
 |---|---|---|---|
-| PS1 | 亞克傳承（Arc the Lad） | RC6 | [前往](ps1/arc-the-lad-1/) |
-| PS1 | 亞克傳承 II（Arc the Lad II） | RC7 | [前往](ps1/arc-the-lad-2/) |
-| PS1 | 亞克傳承 III（Arc the Lad III） | RC5 | [前往](ps1/arc-the-lad-3/) |
+| PS1 | 亞克傳承（Arc the Lad） | V1.0 | [前往](ps1/arc-the-lad-1/) |
+| PS1 | 亞克傳承 II（Arc the Lad II） | V1.0 | [前往](ps1/arc-the-lad-2/) |
+| PS1 | 亞克傳承 III（Arc the Lad III） | V1.0 | [前往](ps1/arc-the-lad-3/) |
+| PS1 | 恐怖新聞（Kyoufu Shinbun） | V1.0 | [前往](ps1/kyoufu-shinbun/) |
+| SS | 瓦肯羅德（Wachenröder） | V1.0 | [前往](saturn/wachenroder/) |
 
 每個遊戲資料夾都有：說明、補丁、中日名詞表、日版與中文版的對照截圖。
 
@@ -35,7 +37,7 @@
 
 - 這裡不提供遊戲光碟、BIOS 或下載連結，請勿在 Issues 索取。
 - 補丁必須搭配完全相同的日版光碟，版本不同就無法套用。
-- 版本號 `RC` 代表測試版，可能還有錯字或沒測到的地方。歡迎開 Issue 回報，請附上截圖、版本號和場景。
+- 目前只在模擬器上測過。《亞克傳承》三作和《瓦肯羅德》尚未從頭玩到結局。歡迎開 Issue 回報問題，請附上截圖、版本號和場景。
 
 ## 授權
 

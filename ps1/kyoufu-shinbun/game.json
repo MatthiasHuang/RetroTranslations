@@ -1,0 +1,33 @@
+{
+  "title": {
+    "ja": "恐怖新聞",
+    "zh": "恐怖新聞",
+    "en": "Kyoufu Shinbun"
+  },
+  "platform": "PS1",
+  "version": "V1.0",
+  "output": "Kyoufu Shinbun (ZH V1.0)",
+  "discs": [
+    {
+      "serial": "SLPS-00503",
+      "key_serial": "SLPS-00503",
+      "magic": "KSZHPAT\u0000",
+      "source_sha1": "9d7a414cc3c9fe67c551e8f59174b22ca07da940",
+      "size": 562859472,
+      "patch": "patch/kyoufu-shinbun-zh-v1.0.patch",
+      "target_sha1": "30860635f0ff370fc85dc2fafabe2577ab6ca7f1",
+      "output": "Kyoufu Shinbun (ZH V1.0)",
+      "tracks": [
+        {
+          "mode": "MODE2/2352",
+          "frames": 239311
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 14198,
+          "gap": 150
+        }
+      ]
+    }
+  ]
+}

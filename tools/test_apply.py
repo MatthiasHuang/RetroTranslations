@@ -11,17 +11,22 @@ import unittest
 import zlib
 
 
-def fixture(folder, number):
+def fixture(folder, number, audio=b""):
     stem = f"Disc {number}"
     source = bytes([number]) * 2352
     target = b"translated" + source[10:]
     serial = f"TEST-{number}"
-    original = hashlib.sha1(source).digest()
-    final = hashlib.sha1(target).digest()
+    original = hashlib.sha1(source + audio).digest()
+    final = hashlib.sha1(target + audio).digest()
     nonce = bytes(24)
-    header = struct.pack(">8sB16sQ20s20s24s", b"TESTDATA", 1, b"V1", len(source),
-                         original, final, nonce)
-    master = hashlib.sha256(serial.encode() + b"/track1/patch/v1\0" + source).digest()
+    size = len(source) + len(audio)
+    if audio:
+        header = struct.pack(">8s16sQ20s20s24s", b"TESTDATA", b"V1", size, original, final, nonce)
+        prefix = b"/disc\0"
+    else:
+        header = struct.pack(">8sB16sQ20s20s24s", b"TESTDATA", 1, b"V1", size, original, final, nonce)
+        prefix = b"/track1/patch/v1\0"
+    master = hashlib.sha256(serial.encode() + prefix + source + audio).digest()
     key = hmac.digest(master, b"stream\0" + nonce, "sha256")
     auth = hmac.digest(master, b"auth\0" + nonce, "sha256")
     delta = zlib.compress(bytes(a ^ b for a, b in zip(source, target)))
@@ -31,7 +36,7 @@ def fixture(folder, number):
     (folder / patch).write_bytes(payload + hmac.digest(auth, payload, "sha256"))
     (folder / f"原版 {number}.bin").write_bytes(source)
     return dict(key_serial=serial, magic="TESTDATA", source_sha1=original.hex(),
-                target_sha1=final.hex(), size=len(source), patch=patch, output=stem)
+                target_sha1=final.hex(), size=size, patch=patch, output=stem)
 
 
 class PlayerTests(unittest.TestCase):
@@ -73,6 +78,39 @@ class PlayerTests(unittest.TestCase):
         (self.root / "Disc 1.patch").unlink()
         self.player(self.first, "--check")
         self.assertFalse(self.output.exists())
+
+    def test_merged_input_split_output(self):
+        self.game["discs"][0]["tracks"] = [
+            dict(mode="MODE2/2352", frames=1), dict(mode="AUDIO", frames=2, gap=1)]
+        audio = b"a" * 4704
+        (self.root / "disc.bin").write_bytes(self.first.read_bytes() + audio)
+        cue = self.root / "disc.cue"
+        cue.write_text('FILE "disc.bin" BINARY\n TRACK 01 MODE2/2352\n INDEX 01 00:00:00\n'
+                       ' TRACK 02 AUDIO\n INDEX 00 00:00:01\n INDEX 01 00:00:02\n')
+        self.player(cue)
+        self.assertEqual((self.output / "Disc 1 (Track 2).bin").read_bytes(), audio)
+        result = (self.output / "Disc 1.cue").read_text()
+        self.assertIn('FILE "Disc 1 (Track 2).bin" BINARY', result)
+        self.assertIn("INDEX 00 00:00:00\n    INDEX 01 00:00:01", result)
+
+    def test_split_input_merged_output(self):
+        audio = b"a" * 4704 + b"b" * 2352
+        disc = fixture(self.root, 1, audio)
+        disc.update(format="disc-v1", tracks=[
+            dict(mode="MODE1/2352", frames=1), dict(mode="AUDIO", frames=2, gap=1),
+            dict(mode="AUDIO", frames=1)])
+        self.game.update(platform="SS", discs=[disc])
+        (self.root / "a.bin").write_bytes(audio[:4704])
+        (self.root / "b.bin").write_bytes(audio[4704:])
+        cue = self.root / "disc.cue"
+        cue.write_text('FILE "原版 1.bin" BINARY\n TRACK 01 MODE1/2352\n INDEX 01 00:00:00\n'
+                       'FILE "a.bin" BINARY\n TRACK 02 AUDIO\n INDEX 00 00:00:00\n INDEX 01 00:00:01\n'
+                       'FILE "b.bin" BINARY\n TRACK 03 AUDIO\n INDEX 01 00:00:00\n', encoding="utf-8")
+        self.player(cue)
+        self.assertEqual((self.output / "Disc 1.bin").read_bytes()[2352:], audio)
+        self.assertIn("INDEX 01 00:00:03", (self.output / "Disc 1.cue").read_text())
+        (self.root / "b.bin").write_bytes(bytes(2352))
+        self.assertIn(b"Wrong disc", self.player(cue, "--check", success=False))
 
     def test_corrupt_second_patch(self):
         self.game["discs"].append(fixture(self.root, 2))
