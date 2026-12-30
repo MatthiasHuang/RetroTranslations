@@ -1,0 +1,22 @@
+{
+  "title": {
+    "ja": "アークザラッド",
+    "zh": "亞克傳承",
+    "en": "Arc the Lad"
+  },
+  "platform": "PS1",
+  "version": "RC4",
+  "output": "Arc the Lad (ZH RC4)",
+  "discs": [
+    {
+      "serial": "SCPS-10008",
+      "key_serial": "SCPS-10008",
+      "magic": "ARC1ZHP\u0000",
+      "source_sha1": "08439ecbc6ac70c59dae637b4e1291da48729413",
+      "size": 631820112,
+      "patch": "patch/arc1-zh-rc4.patch",
+      "target_sha1": "0eac226cede5c0cafced365f7099b06eb0c28aee",
+      "output": "Arc the Lad (ZH RC4)"
+    }
+  ]
+}

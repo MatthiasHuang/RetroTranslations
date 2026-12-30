@@ -10,7 +10,7 @@
 |---|---|---|---|
 | PS1 | 亞克傳承（Arc the Lad） | RC4 | [前往](ps1/arc-the-lad-1/) |
 | PS1 | 亞克傳承 II（Arc the Lad II） | RC4 | [前往](ps1/arc-the-lad-2/) |
-| PS1 | 亞克傳承 III（Arc the Lad III） | RC2 | [前往](ps1/arc-the-lad-3/) |
+| PS1 | 亞克傳承 III（Arc the Lad III） | RC3 | [前往](ps1/arc-the-lad-3/) |
 
 每個遊戲資料夾都有：說明、補丁、中日名詞表、日版與中文版的對照截圖。
 
