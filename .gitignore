@@ -1,0 +1,12 @@
+# 不要提交遊戲光碟、BIOS 或存檔
+*.bin
+*.cue
+*.iso
+*.chd
+*.img
+*.m3u
+*.srm
+*.mcr
+*.state
+__pycache__/
+.DS_Store
