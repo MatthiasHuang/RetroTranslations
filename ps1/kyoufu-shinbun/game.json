@@ -5,8 +5,8 @@
     "en": "Kyoufu Shinbun"
   },
   "platform": "PS1",
-  "version": "V1.0",
-  "output": "Kyoufu Shinbun (ZH V1.0)",
+  "version": "V1.1",
+  "output": "Kyoufu Shinbun (ZH V1.1)",
   "discs": [
     {
       "serial": "SLPS-00503",
@@ -14,9 +14,9 @@
       "magic": "KSZHPAT\u0000",
       "source_sha1": "9d7a414cc3c9fe67c551e8f59174b22ca07da940",
       "size": 562859472,
-      "patch": "patch/kyoufu-shinbun-zh-v1.0.patch",
-      "target_sha1": "30860635f0ff370fc85dc2fafabe2577ab6ca7f1",
-      "output": "Kyoufu Shinbun (ZH V1.0)",
+      "patch": "patch/kyoufu-shinbun-zh-v1.1.patch",
+      "target_sha1": "f4c6d1f76b3adff393dec24e068b13992c7fc88c",
+      "output": "Kyoufu Shinbun (ZH V1.1)",
       "tracks": [
         {
           "mode": "MODE2/2352",

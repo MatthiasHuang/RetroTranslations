@@ -11,7 +11,7 @@
 | PS1 | 亞克傳承（Arc the Lad） | V1.0 | [前往](ps1/arc-the-lad-1/) |
 | PS1 | 亞克傳承 II（Arc the Lad II） | V1.0 | [前往](ps1/arc-the-lad-2/) |
 | PS1 | 亞克傳承 III（Arc the Lad III） | V1.0 | [前往](ps1/arc-the-lad-3/) |
-| PS1 | 恐怖新聞（Kyoufu Shinbun） | V1.0 | [前往](ps1/kyoufu-shinbun/) |
+| PS1 | 恐怖新聞（Kyoufu Shinbun） | V1.1 | [前往](ps1/kyoufu-shinbun/) |
 | SS | 瓦肯羅德（Wachenröder） | V1.0 | [前往](saturn/wachenroder/) |
 
 每個遊戲資料夾都有：說明、補丁、中日名詞表、日版與中文版的對照截圖。
