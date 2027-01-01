@@ -1,0 +1,36 @@
+{
+  "title": {
+    "ja": "シャイニング・フォースIII シナリオ2 狙われた神子",
+    "zh": "光明與黑暗 III 第二部 遭狙擊的神子",
+    "en": "Shining Force III - Scenario 2 - Nerawareta Miko"
+  },
+  "platform": "SS",
+  "version": "RC1",
+  "project": "sf3-s2",
+  "slug": "saturn/shining-force-iii-2",
+  "output": "Shining Force III - Scenario 2 (ZH RC1)",
+  "discs": [
+    {
+      "serial": "GS-9188",
+      "key_serial": "SF32ZH01",
+      "magic": "SF32ZH01",
+      "format": "disc-v1",
+      "source_sha1": "fbf90396a199a3e5c18a2873bfbf15771bc43b47",
+      "size": 308911680,
+      "patch": "patch/shining-force-iii-2-zh-rc1.patch",
+      "target_sha1": "02e511447acd5f23cbe994ffe2c3e3d8a286f471",
+      "output": "Shining Force III - Scenario 2 (ZH RC1)",
+      "tracks": [
+        {
+          "mode": "MODE1/2352",
+          "frames": 130567
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 773,
+          "gap": 150
+        }
+      ]
+    }
+  ]
+}
