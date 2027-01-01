@@ -4,9 +4,9 @@
 
 SEGA Saturn（SS）繁體中文版 **RC1**｜`sf3-s2`｜`saturn/shining-force-iii-2`
 
-[日中名詞表](glossary.md)・[光碟資料](game.json)・[RC1 差分補丁](patch/shining-force-iii-2-zh-rc1.patch)
+[日中名詞表](glossary.md)・[遊戲載體資料](game.json)・[RC1 差分補丁](patch/shining-force-iii-2-zh-rc1.patch)
 
-## 需要的光碟
+## 需要的遊戲載體
 
 請自備合法持有的第二部日版 **GS-9188，Rev A（V2.000）**。將 `.cue` 與兩個 `.bin` 放在同一資料夾，保留原檔名與音軌開頭的 150 幀。全碟檢查碼依軌序串接 BIN 計算，不含 CUE。
 
@@ -18,7 +18,7 @@ SEGA Saturn（SS）繁體中文版 **RC1**｜`sf3-s2`｜`saturn/shining-force-ii
 
 ## 使用方法
 
-不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，光碟檔的準備方式相同。
+不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，遊戲檔案的準備方式相同。
 
 1. 備份原始光碟檔與遊戲存檔。請使用公開工具套件中的 `tools/apply.py`，不要只選第一軌。
 2. 在公開工具套件根目錄執行下列指令。將 `日版.cue` 換成實際路徑。第一行只核對原版；通過後再執行第二行，輸出資料夾必須尚未存在。

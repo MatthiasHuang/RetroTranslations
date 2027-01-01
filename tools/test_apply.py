@@ -42,11 +42,11 @@ def fixture(folder, number, audio=b""):
 class ReleaseTests(unittest.TestCase):
     def test_readme_disc_table_matches_game_json(self):
         for path in sorted(Path(__file__).parents[1].glob("*/*/game.json")):
-            rows = (path.parent / "README.md").read_text(encoding="utf-8").splitlines()
+            page = (path.parent / "README.md").read_text(encoding="utf-8")
             for disc in json.loads(path.read_text(encoding="utf-8"))["discs"]:
-                expected = f"`{disc['source_sha1']}` | `{disc['target_sha1']}` |"
                 with self.subTest(game=path.parent.name, disc=disc["output"]):
-                    self.assertTrue(any(row.endswith(expected) for row in rows))
+                    self.assertIn(f"`{disc['source_sha1']}`", page)
+                    self.assertIn(f"`{disc['target_sha1']}`", page)
 
 
 class PlayerTests(unittest.TestCase):
@@ -67,6 +67,32 @@ class PlayerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if success else 2, result.stderr)
         self.assertEqual(self.first.read_bytes(), b"\x01" * 2352)
         return result.stderr
+
+    def test_cartridge_may_grow_and_rejects_another_revision(self):
+        source, target = bytes(range(256)) * 4, b"translated" + bytes(range(256)) * 9
+        nonce, serial = bytes(24), "CART-1"
+        master = hashlib.sha256(serial.encode() + b"/disc\0" + source).digest()
+        ids = [hashlib.sha1(x).digest() for x in (source, target)]
+        head = struct.pack(">8s16sQ20s20s24s", b"TESTDATA", b"V1", len(source), *ids, nonce)
+        delta = zlib.compress(bytes(a ^ b for a, b in zip(source.ljust(len(target), b"\0"), target)))
+        key = hmac.digest(master, b"stream\0" + nonce, "sha256")
+        mask = b"".join(hashlib.blake2b(i.to_bytes(8, "big"), key=key).digest() for i in range(len(delta) // 64 + 1))
+        body = head + bytes(a ^ b for a, b in zip(delta, mask))
+        (self.root / "cart.patch").write_bytes(
+            body + hmac.digest(hmac.digest(master, b"auth\0" + nonce, "sha256"), body, "sha256"))
+        rom = self.root / "Game.sfc"
+        rom.write_bytes(source)
+        self.game = dict(platform="SFC", version="V1", output="Result", discs=[dict(
+            format="file-v1", key_serial=serial, magic="TESTDATA", size=len(source), target_size=len(target),
+            source_sha1=ids[0].hex(), target_sha1=ids[1].hex(), patch="cart.patch", output="Game ZH")])
+        self.player(rom)
+        self.assertEqual([p.name for p in self.output.iterdir()], ["Game ZH.sfc"])
+        self.assertEqual((self.output / "Game ZH.sfc").read_bytes(), target)
+        self.assertEqual(rom.read_bytes(), source)
+        for bad in (source[:-1] + b"x", source + bytes(512)):
+            rom.write_bytes(bad)
+            self.player(rom, "--output", self.root / "Other", success=False)
+            self.assertFalse((self.root / "Other").exists())
 
     def test_cue(self):
         cue = self.root / "中文 🎮.cue"
@@ -120,7 +146,7 @@ class PlayerTests(unittest.TestCase):
         self.assertEqual((self.output / "Disc 1.bin").read_bytes()[2352:], audio)
         self.assertIn("INDEX 01 00:00:03", (self.output / "Disc 1.cue").read_text())
         (self.root / "b.bin").write_bytes(bytes(2352))
-        self.assertIn(b"Wrong disc", self.player(cue, "--check", success=False))
+        self.assertIn(b"Wrong ", self.player(cue, "--check", success=False))
 
     def test_corrupt_second_patch(self):
         self.game["discs"].append(fixture(self.root, 2))

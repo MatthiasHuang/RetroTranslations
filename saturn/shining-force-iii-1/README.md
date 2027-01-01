@@ -5,7 +5,7 @@ SEGA Saturn（SS）｜台灣繁體中文補丁 **RC2**｜`sf3-s1`｜`saturn/shin
 
 人名、地名與用語請見[日中名詞表](glossary.md)。
 
-## 適用光碟
+## 適用遊戲載體
 
 請從自己合法持有的日版 **Japan (Rev A)** 製作映像。光碟編號 **GS-9175**，光碟標頭版本 **V2.005**（19980330）。只看檔名或編號無法確定版次，請用下表及 `--check` 辨識。準備 `.cue` 和其中列出的全部 `.bin`，分軌或合軌皆須保留完整的原始磁區與音軌。
 
@@ -19,7 +19,7 @@ SEGA Saturn（SS）｜台灣繁體中文補丁 **RC2**｜`sf3-s1`｜`saturn/shin
 
 ## 使用方法
 
-不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，光碟檔的準備方式相同。
+不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，遊戲檔案的準備方式相同。
 
 1. 備份原始光碟與遊戲存檔。保留 [game.json](game.json)、[RC2 補丁](patch/shining-force-iii-1-zh-rc2.patch) 及資料夾結構。另備公開工具 `tools/apply.py` 和 Python 3.8 以上版本。
 2. 在含公開工具及 `saturn/shining-force-iii-1` 資料夾的目錄執行下列指令。將 `Japan.cue` 換成實際路徑。第一行只檢查原版；通過後再執行第二行，輸出到尚不存在的 `SF3-RC2` 資料夾。

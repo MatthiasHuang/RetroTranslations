@@ -4,7 +4,7 @@
 
 SS（Sega Saturn）繁體中文版 **RC1** · `sf3-s3` · `saturn/shining-force-iii-3`
 
-[日中名詞表](glossary.md)（144 筆）・[光碟資料](game.json)・[RC1 補丁](patch/shining-force-iii-3-zh-rc1.patch)
+[日中名詞表](glossary.md)（144 筆）・[遊戲載體資料](game.json)・[RC1 補丁](patch/shining-force-iii-3-zh-rc1.patch)
 
 ## 適用原版
 
@@ -18,7 +18,7 @@ SS（Sega Saturn）繁體中文版 **RC1** · `sf3-s3` · `saturn/shining-force-
 
 ## 使用方法
 
-不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，光碟檔的準備方式相同。
+不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，遊戲檔案的準備方式相同。
 
 1. 先備份存檔。將原版 CUE 在同一資料夾另存為 `input.cue`。公開套用工具不認得開頭的 `CATALOG 0000000000000`，請只刪除副本的這一行，保留所有 FILE、TRACK、INDEX 行，勿修改或裁切 BIN。
 2. 使用專案的 Python 3 公開套用工具。在工具根目錄執行下列命令，將 `input.cue` 換成副本路徑。檢查通過才執行第二行，輸出目錄必須尚不存在。

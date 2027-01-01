@@ -63,7 +63,7 @@ class InterfaceTests(unittest.TestCase):
         wrong.write_bytes(bytes(2352))
         output = self.play([sys.executable, "-B", self.root / "tools" / "patch.py"],
                            f'1\n"{wrong}" \n1\n& \'{self.disc}\' \n')
-        self.assertIn("光碟版本不符", output)
+        self.assertIn("版本不符", output)
 
     def test_native_launcher(self):
         self.make_game()
