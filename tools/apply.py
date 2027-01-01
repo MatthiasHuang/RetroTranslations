@@ -63,7 +63,7 @@ def image(path):
                 "請提供 .cue 或 .bin 檔案；卡帶遊戲請提供解壓縮後的遊戲檔。")
         return [Track(path, 0, path.stat().st_size, "FILE", 0)]
     lines = [s.strip() for s in path.read_text(encoding="utf-8-sig").splitlines()
-             if s.strip() and not s.lstrip().upper().startswith("REM ")]
+             if s.strip() and not s.lstrip().upper().startswith(("REM ", "CATALOG "))]
     error = f"不支援這份光碟配置，請確認 .cue 和所有 .bin：{path}"
     tracks = []
     current = None

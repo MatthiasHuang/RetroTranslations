@@ -20,8 +20,8 @@ SS（Sega Saturn）繁體中文版 **RC1** · `sf3-s3` · `saturn/shining-force-
 
 不想打指令，可以照[打補丁教學](../../docs/how-to-patch.md)用啟動檔操作，遊戲檔案的準備方式相同。
 
-1. 先備份存檔。將原版 CUE 在同一資料夾另存為 `input.cue`。公開套用工具不認得開頭的 `CATALOG 0000000000000`，請只刪除副本的這一行，保留所有 FILE、TRACK、INDEX 行，勿修改或裁切 BIN。
-2. 使用專案的 Python 3 公開套用工具。在工具根目錄執行下列命令，將 `input.cue` 換成副本路徑。檢查通過才執行第二行，輸出目錄必須尚不存在。
+1. 先備份存檔。直接使用原版 CUE，不用修改；CUE 和所有 BIN 放在同一資料夾，勿修改或裁切 BIN。
+2. 使用專案的 Python 3 公開套用工具。在工具根目錄執行下列命令，將 `input.cue` 換成原版 CUE 的路徑。檢查通過才執行第二行，輸出目錄必須尚不存在。
 
    ```sh
    python3 tools/apply.py saturn/shining-force-iii-3 "input.cue" --check
