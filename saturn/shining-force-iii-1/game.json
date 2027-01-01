@@ -1,0 +1,36 @@
+{
+  "title": {
+    "ja": "シャイニング・フォースIII シナリオ1 王都の巨神",
+    "zh": "光明與黑暗 III 第一部 王都的巨神",
+    "en": "Shining Force III - Scenario 1 - Outo no Kyoshin"
+  },
+  "platform": "SS",
+  "version": "RC2",
+  "project": "sf3-s1",
+  "slug": "saturn/shining-force-iii-1",
+  "output": "Shining Force III - Scenario 1 (ZH RC2)",
+  "discs": [
+    {
+      "serial": "GS-9175",
+      "key_serial": "SF31ZH02",
+      "magic": "SF31ZH02",
+      "format": "disc-v1",
+      "source_sha1": "b160911a293d45f7c83a11040040f1e6d6556b92",
+      "size": 249535440,
+      "patch": "patch/shining-force-iii-1-zh-rc2.patch",
+      "target_sha1": "126b756febe5943c1de03f6ad75e77d8cb6c238a",
+      "output": "Shining Force III - Scenario 1 (ZH RC2)",
+      "tracks": [
+        {
+          "mode": "MODE1/2352",
+          "frames": 105322
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 773,
+          "gap": 150
+        }
+      ]
+    }
+  ]
+}
