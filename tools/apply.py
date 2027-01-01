@@ -19,6 +19,7 @@ DISC_HEADER = struct.Struct(">8s16sQ20s20s24s")
 SECTOR = 2352
 TAG = 32
 CHUNK = 1024 * 1024
+NOT_A_GAME_FILE = (".chd", ".iso", ".img", ".zip", ".7z", ".rar", ".m3u", ".patch")
 
 
 def require(condition, message):
@@ -57,7 +58,10 @@ def timecode(n):
 def image(path):
     if path.suffix.lower() == ".bin":
         return [Track(path, 0, path.stat().st_size, "MODE2/2352", 0)]
-    require(path.suffix.lower() == ".cue", "請提供 .cue 或 .bin 檔案。")
+    if path.suffix.lower() != ".cue":
+        require(path.suffix and path.suffix.lower() not in NOT_A_GAME_FILE,
+                "請提供 .cue 或 .bin 檔案；卡帶遊戲請提供解壓縮後的遊戲檔。")
+        return [Track(path, 0, path.stat().st_size, "FILE", 0)]
     lines = [s.strip() for s in path.read_text(encoding="utf-8-sig").splitlines()
              if s.strip() and not s.lstrip().upper().startswith("REM ")]
     error = f"不支援這份光碟配置，請確認 .cue 和所有 .bin：{path}"
@@ -104,7 +108,13 @@ def digest(tracks, extra=()):
     return sha.hexdigest()
 
 
+def single_file(disc):
+    return disc.get("format") == "file-v1"
+
+
 def matches(disc, tracks):
+    if single_file(disc):
+        return [(t.mode, t.size) for t in tracks] == [("FILE", disc["size"])]
     layout = disc.get("tracks")
     if not layout:
         return len(tracks) == 1 and tracks[0].mode == "MODE2/2352"
@@ -114,7 +124,7 @@ def matches(disc, tracks):
 
 
 def whole_disc(disc):
-    return disc.get("format") == "disc-v1"
+    return disc.get("format") in ("disc-v1", "file-v1")
 
 
 def cue_track(index, track, start):
@@ -125,14 +135,14 @@ def cue_track(index, track, start):
 
 
 def identify(discs, paths, check_only):
-    require(len(paths) == len(discs), f"請提供全部 {len(discs)} 張光碟，順序不限。")
+    require(len(paths) == len(discs), f"請提供全部 {len(discs)} 份遊戲載體，順序不限。")
     remaining = {d["source_sha1"]: d for d in discs}
     found = {}
     for path in paths:
         tracks = image(path)
-        print(f"驗證原版光碟：{path}", flush=True)
+        print(f"驗證原版遊戲載體：{path}", flush=True)
         candidates = {s: d for s, d in remaining.items() if matches(d, tracks)}
-        require(candidates, "光碟軌道不符。多軌光碟請選 .cue，並備齊所有 .bin。")
+        require(candidates, "遊戲檔案不符。多軌光碟請選 .cue，並備齊所有 .bin；卡帶請用未修改的原版。")
         merged = whole_disc(next(iter(candidates.values())))
         source = tracks if merged else tracks[:1]
         size = sum(t.size for t in source)
@@ -141,7 +151,7 @@ def identify(discs, paths, check_only):
                 for sha, d in candidates.items() if not check_only and d["size"] == size}
         actual = digest(source, keys.values())
         require(actual in candidates and candidates[actual]["size"] == size,
-                f"光碟版本不符或重複 (Wrong disc)：{path}\n"
+                f"遊戲載體版本不符或重複 (Wrong version)：{path}\n"
                 f"預期 SHA-1：{', '.join(remaining)}\n實際 SHA-1：{actual}")
         del remaining[actual]
         found[actual] = (tracks, None if check_only else keys[actual].digest())
@@ -149,7 +159,7 @@ def identify(discs, paths, check_only):
 
 
 def xor(a, b):
-    require(len(a) == len(b), "原版光碟資料不完整。")
+    require(len(a) == len(b), "原版遊戲載體資料不完整。")
     return (int.from_bytes(a, "little") ^ int.from_bytes(b, "little")).to_bytes(len(a), "little")
 
 
@@ -172,7 +182,7 @@ def patched(path, master, disc, version, tracks):
     key = hmac.digest(master, b"stream\0" + nonce, "sha256")
     stream = zlib.decompressobj()
     payload = memoryview(data)[header.size:-TAG]
-    size = tracks[0].size
+    size = disc["target_size"] if single_file(disc) else tracks[0].size
     with tracks[0].path.open("rb") as src:
         for pos in range(0, len(payload), 8192):
             block = payload[pos:pos + 8192]
@@ -181,7 +191,8 @@ def patched(path, master, disc, version, tracks):
             delta = stream.decompress(xor(block, mask[:len(block)]))
             size -= len(delta)
             require(size >= 0 and not stream.unused_data, "補丁資料錯誤。")
-            yield xor(src.read(len(delta)), delta)
+            old = src.read(len(delta))
+            yield xor(old.ljust(len(delta), b"\0") if single_file(disc) else old, delta)
     require(stream.eof and size == 0, "補丁資料不完整。")
     if whole_disc(disc):
         for track in tracks[1:]:
@@ -197,15 +208,16 @@ def filename(name):
 def apply(args):
     game = json.loads((args.game / "game.json").read_text(encoding="utf-8"))
     discs = game["discs"]
-    require(game["platform"] in ("PS1", "SS") and discs, "不支援此光碟。")
+    require(discs and (game["platform"] in ("PS1", "SS") or all(map(single_file, discs))), "不支援此遊戲。")
     found = identify(discs, args.images, args.check)
     if args.check:
-        print("原版光碟驗證成功。 (Verified)")
+        print("原版遊戲載體驗證成功。 (Verified)")
         return
 
     name = filename(game["output"])
     out = args.output or args.images[0].parent / name
-    needed = sum(t.size for tracks, _ in found.values() for t in tracks) + 65536
+    needed = 65536 + sum(d["target_size"] if single_file(d) else sum(t.size for t in found[d["source_sha1"]][0])
+                         for d in discs)
     require(shutil.disk_usage(out.parent).free >= needed, f"磁碟空間不足，需要 {needed:,} 位元組。")
     created = []
 
@@ -223,11 +235,16 @@ def apply(args):
             print(f"套用補丁：{stem}", flush=True)
             tracks, master = found[disc["source_sha1"]]
             split = len(tracks) > 1 and not whole_disc(disc)
-            binary = out / (stem + (" (Track 1)" if split else "") + ".bin")
+            suffix = tracks[0].path.suffix if single_file(disc) else ".bin"
+            binary = out / (stem + (" (Track 1)" if split else "") + suffix)
             write(binary, patched(args.game / disc["patch"], master, disc, game["version"], tracks))
             actual = digest(image(binary))
             require(actual == disc["target_sha1"], f"輸出驗證失敗：{binary}，SHA-1：{actual}")
             print(f"驗證成功 SHA-1：{actual}")
+            if single_file(disc):
+                launch = binary
+                playlist.append(launch.name + "\n")
+                continue
             cue = f'FILE "{binary.name}" BINARY\n'
             start = 0
             for index, track in enumerate(tracks, 1):
@@ -259,9 +276,9 @@ def main():
             stream.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path, help="含 game.json 的遊戲資料夾")
-    parser.add_argument("images", type=Path, nargs="+", help="原版 .cue 或 .bin，順序不限")
+    parser.add_argument("images", type=Path, nargs="+", help="原版 .cue、.bin 或卡帶檔，順序不限")
     parser.add_argument("--output", type=Path, help="新資料夾，預設在第一個輸入檔旁")
-    parser.add_argument("--check", action="store_true", help="只驗證原版光碟")
+    parser.add_argument("--check", action="store_true", help="只驗證原版遊戲載體")
     try:
         apply(parser.parse_args())
     except FileExistsError as exc:

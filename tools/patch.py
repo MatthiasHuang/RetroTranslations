@@ -31,7 +31,7 @@ def pasted_path(text):
 
 def select(games, images):
     if images:
-        print("正在辨識光碟，請稍候……", flush=True)
+        print("正在辨識遊戲載體，請稍候……", flush=True)
         tracks = apply.image(images[0])
         hashes = {}
         for folder, game in games:
@@ -43,8 +43,8 @@ def select(games, images):
                     if hashes[count] == disc["source_sha1"]:
                         return folder, game
         if hashes:
-            raise ValueError(f"找不到相符的原版光碟，請確認版本。實際 SHA-1：{', '.join(hashes.values())}")
-        raise ValueError("光碟軌道不符。多軌光碟請選 .cue，並備齊所有 .bin。")
+            raise ValueError(f"找不到相符的原版遊戲載體，請確認版本。實際 SHA-1：{', '.join(hashes.values())}")
+        raise ValueError("遊戲檔案不符。多軌光碟請選 .cue，並備齊所有 .bin；卡帶請用未修改的原版。")
 
     for i, (_, game) in enumerate(games, 1):
         print(f'{i}. {game["title"]["zh"]}（{game["platform"]}，{game["version"]}）')
@@ -71,7 +71,7 @@ def run():
             count = len(game["discs"])
             print(f'{game["title"]["zh"]} {game["version"]}，共 {count} 張，順序不限。')
             while len(images) < count:
-                kind = ".cue" if game["discs"][0].get("tracks") else ".cue 或 .bin"
+                kind = "原版遊戲" if apply.single_file(game["discs"][0]) else ".cue" if game["discs"][0].get("tracks") else ".cue 或 .bin"
                 answer = input(f"請拖入第 {len(images) + 1} 個 {kind} 檔，再按 Enter：")
                 if not answer.strip():
                     raise EOFError
@@ -86,7 +86,7 @@ def run():
             print("磁碟空間不足。" if exc.errno == errno.ENOSPC else f"無法讀寫檔案：{exc}")
         except (ValueError, zlib.error) as exc:
             print(f"無法完成：{exc}")
-        print("請重新選擇遊戲和光碟。")
+        print("請重新選擇遊戲和遊戲載體。")
         images = []
 
 

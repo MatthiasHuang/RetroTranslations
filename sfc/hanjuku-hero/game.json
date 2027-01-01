@@ -1,0 +1,25 @@
+{
+  "id": "sfc/hanjuku-hero",
+  "title": {
+    "ja": "半熟英雄 ああ、世界よ半熟なれ…!!",
+    "zh": "半熟英雄",
+    "en": "Hanjuku Hero"
+  },
+  "platform": "SFC",
+  "version": "V1.0",
+  "output": "Hanjuku Hero (ZH V1.0)",
+  "discs": [
+    {
+      "serial": "HANJYUKU HERO",
+      "key_serial": "HJZH0001",
+      "magic": "HJZH0001",
+      "format": "file-v1",
+      "size": 1048576,
+      "target_size": 2097152,
+      "source_sha1": "4edad4a8a8e3ab6117171c48ce2a332757ed3e2f",
+      "target_sha1": "4936b57455128ed24d35c878ed12ae631286faf6",
+      "patch": "patch/hanjuku-hero-zh-v1.0.patch",
+      "output": "Hanjuku Hero (ZH V1.0)"
+    }
+  ]
+}

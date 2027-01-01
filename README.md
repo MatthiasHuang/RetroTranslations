@@ -16,6 +16,7 @@
 | SS | 光明與黑暗 III 第一部 王都的巨神（Shining Force III - Scenario 1 - Outo no Kyoshin） | RC2 | [前往](saturn/shining-force-iii-1/) |
 | SS | 光明與黑暗 III 第二部 遭狙擊的神子（Shining Force III - Scenario 2 - Nerawareta Miko） | RC1 | [前往](saturn/shining-force-iii-2/) |
 | SS | 光明與黑暗 III 第三部 冰壁的邪神宮（Shining Force III - Scenario 3 - Hyouheki no Jashinguu） | RC1 | [前往](saturn/shining-force-iii-3/) |
+| SFC | 半熟英雄（Hanjuku Hero） | V1.0 | [前往](sfc/hanjuku-hero/) |
 
 每個遊戲資料夾都有：說明、補丁、中日名詞表、日版與中文版的對照截圖。
 
