@@ -1,0 +1,36 @@
+{
+  "title": {
+    "ja": "シャイニング・フォースIII シナリオ3 氷壁の邪神宮",
+    "zh": "光明與黑暗 III 第三部 冰壁的邪神宮",
+    "en": "Shining Force III - Scenario 3 - Hyouheki no Jashinguu"
+  },
+  "platform": "SS",
+  "version": "RC1",
+  "project": "sf3-s3",
+  "slug": "saturn/shining-force-iii-3",
+  "output": "Shining Force III - Scenario 3 (ZH RC1)",
+  "discs": [
+    {
+      "serial": "GS-9203",
+      "key_serial": "SF33ZH01",
+      "magic": "SF33ZH01",
+      "format": "disc-v1",
+      "source_sha1": "b92628ed899aa28f7e321e1187dadb6ab669250a",
+      "size": 510412224,
+      "patch": "patch/shining-force-iii-3-zh-rc1.patch",
+      "target_sha1": "4179799a9e2125435eb4aebdf2eb82fda1092c3b",
+      "output": "Shining Force III - Scenario 3 (ZH RC1)",
+      "tracks": [
+        {
+          "mode": "MODE1/2352",
+          "frames": 216239
+        },
+        {
+          "mode": "AUDIO",
+          "frames": 773,
+          "gap": 150
+        }
+      ]
+    }
+  ]
+}
